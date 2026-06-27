@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%; --foreground: 222 47% 11%;
+  --card: 0 0% 100%; --card-foreground: 222 47% 11%;
+  --primary: 222 47% 11%; --primary-foreground: 210 40% 98%;
+  --muted: 210 40% 96%; --muted-foreground: 215 16% 47%;
+  --border: 214 32% 91%; --radius: 0.75rem;
+}
+.dark {
+  --background: 222 47% 11%; --foreground: 210 40% 98%;
+  --card: 222 47% 13%; --card-foreground: 210 40% 98%;
+  --primary: 210 40% 98%; --primary-foreground: 222 47% 11%;
+  --muted: 217 33% 17%; --muted-foreground: 215 20% 65%;
+  --border: 217 33% 20%;
+}
+* { border-color: hsl(var(--border)); }
+body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.bg-card { background: hsl(var(--card)); }
+.text-muted-foreground { color: hsl(var(--muted-foreground)); }
+.bg-muted\/20 { background: hsl(var(--muted) / 0.2); }
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
+input, select, textarea { font-size: 16px; }
+html, body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 640px) { button, a[role="button"] { min-height: 44px; } }
